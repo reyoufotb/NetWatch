@@ -7,7 +7,7 @@ public class Client_SolveEquation {
     public static void main(String[] args) throws IOException {
 
         // Step 1: Define Server connection details (IP Address and Port)
-        String serverAddress = "10.100.32.177"; 
+        String serverAddress = "localhost";
         int port = 9000;
 
         // Step 2: Establish a TCP connection with the server
@@ -34,27 +34,27 @@ public class Client_SolveEquation {
             if (choice.equals("2")) {
                 // Terminate the connection if the user chooses to quit
                 System.out.println("Closing connection...");
-                break; 
-            } 
+                break;
+            }
             else if (choice.equals("1")) {
-                
+
                 // Step 5: Start measuring RTT (Round Trip Time)
-                long startTime = System.nanoTime(); 
-                
+                long startTime = System.nanoTime();
+
                 // Collect P1 from user, send to server, and wait for acknowledgment
                 int p1 = readCoefficient_Result(sc, "P1");
-                out_toServer.writeInt(p1); 
-                System.out.print("Server says: " + in_fromServer.readUTF()); 
+                out_toServer.writeInt(p1);
+                System.out.print("Server says: " + in_fromServer.readUTF());
 
                 // Collect P2 from user, send to server, and wait for acknowledgment
                 int p2 = readCoefficient_Result(sc, "P2");
                 out_toServer.writeInt(p2);
-                System.out.print("Server says: " + in_fromServer.readUTF()); 
+                System.out.print("Server says: " + in_fromServer.readUTF());
 
                 // Collect P3 from user, send to server, and wait for acknowledgment
                 int p3 = readCoefficient_Result(sc, "P3");
                 out_toServer.writeInt(p3);
-                System.out.print("Server says: " + in_fromServer.readUTF()); 
+                System.out.print("Server says: " + in_fromServer.readUTF());
 
                 // Collect the Result value and send it to the server
                 int result = readCoefficient_Result(sc, "Result");
@@ -62,32 +62,32 @@ public class Client_SolveEquation {
                 out_toServer.flush(); // Ensure all data is sent through the stream
 
                 // Step 6: Receive the solution from the server and stop timing
-                String response = in_fromServer.readUTF(); 
-                long endTime = System.nanoTime();   
+                String response = in_fromServer.readUTF();
+                long endTime = System.nanoTime();
 
                 // Calculate RTT in milliseconds
-                long RTT = (endTime - startTime) / 1_000_000; 
+                long RTT = (endTime - startTime) / 1_000_000;
 
                 // Step 7: Display the formatted equation, server response, and RTT
                 String equation = p1 + " " + p2 + " " + p3 + " " + result;
                 System.out.println("\nEquation: " + formatEquation(equation));
                 System.out.println("Response: " + response);
                 System.out.println("RTT: " + RTT + " ms");
-                
+
                 // Read the "Ready for next round" message from the server
                 System.out.print("\nServer says: " + in_fromServer.readUTF());
-            } 
+            }
             else {
                 System.out.println("Invalid choice. Please try again.");
             }
 
-        } 
+        }
 
         // Step 8: Close the socket and scanner to release resources
         socket.close();
         sc.close();
 
-    } 
+    }
 
     /**
      * Helper method to ensure the user inputs a valid integer
@@ -100,8 +100,8 @@ public class Client_SolveEquation {
             } catch (NumberFormatException e) {
                 System.out.print("Error: " + name + " must be an integer. Try again: ");
             }
-        } 
-    } 
+        }
+    }
 
     /**
      * Helper method to format the equation string for better readability
